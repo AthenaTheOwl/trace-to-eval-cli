@@ -1,8 +1,8 @@
-# Tasks — 0001-foundation (trace-to-eval-cli)
+# Tasks: 0001-foundation (trace-to-eval-cli)
 
 Ordered for the first two to three PRs after this scaffold lands.
 
-## PR 1 — schemas and the LangGraph adapter
+## PR 1: schemas and the LangGraph adapter
 
 - [ ] Add `pyproject.toml` with `pydantic`, `jsonschema`, `typer`, `pyyaml`, `pytest`, `ruff`.
 - [ ] Add `schemas/trace.schema.json` with the v0 trace shape.
@@ -14,7 +14,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `tests/test_langgraph_adapter.py` covering happy-path and one missing-field case.
 - [ ] Add `decisions/DEC-TTEC-001-trace-schema.md`.
 
-## PR 2 — eval runner and three check types
+## PR 2: eval runner and three check types
 
 - [ ] Add `src/trace_to_eval/eval/checks/text_present.py`.
 - [ ] Add `src/trace_to_eval/eval/checks/text_absent.py`.
@@ -25,7 +25,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `src/trace_to_eval/cli/main.py` plus `cli/run.py`, `cli/validate.py`.
 - [ ] Add `scripts/validate_schemas.py` and wire as gate.
 
-## PR 3 — adapters for CrewAI and Bedrock plus regression
+## PR 3: adapters for CrewAI and Bedrock plus regression
 
 - [ ] Add `src/trace_to_eval/ingest/crewai_adapter.py`.
 - [ ] Add `src/trace_to_eval/ingest/bedrock_adapter.py`.

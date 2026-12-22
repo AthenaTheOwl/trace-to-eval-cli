@@ -1,4 +1,4 @@
-# Design Ledger - 0002 CLI And Adapters
+# Design Ledger: 0002 CLI And Adapters
 
 ## Scope
 

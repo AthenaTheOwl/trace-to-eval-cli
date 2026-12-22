@@ -1,4 +1,4 @@
-# Design — 0001-foundation (trace-to-eval-cli)
+# Design: 0001-foundation (trace-to-eval-cli)
 
 ## Shape
 
@@ -11,31 +11,31 @@ comparator reads two reports and prints a verdict.
 
 ### Ingest (`src/ingest/`)
 
-- `base.py` — declares the `Adapter` protocol: `load(path) -> Iterator[Trace]`.
-- `langgraph_adapter.py` — parses LangGraph's JSONL event stream into
+- `base.py`: declares the `Adapter` protocol: `load(path) -> Iterator[Trace]`.
+- `langgraph_adapter.py`: parses LangGraph's JSONL event stream into
   the canonical trace shape. Handles `on_chain_start`, `on_tool_end`,
   `on_llm_end` events.
-- `crewai_adapter.py` — parses CrewAI's task-output JSON dumps.
-- `bedrock_adapter.py` — parses Bedrock Agents trace responses
+- `crewai_adapter.py`: parses CrewAI's task-output JSON dumps.
+- `bedrock_adapter.py`: parses Bedrock Agents trace responses
   (the `trace` field on `InvokeAgent` streaming events).
-- `passthrough.py` — for repos that already emit canonical traces.
+- `passthrough.py`: for repos that already emit canonical traces.
 
 ### Eval (`src/eval/`)
 
-- `runner.py` — loads cases, loads referenced traces, executes the
+- `runner.py`: loads cases, loads referenced traces, executes the
   check matrix, emits a `RunReport`.
 - `checks/text_present.py`, `checks/text_absent.py`,
   `checks/citation_span_present.py`, `checks/tool_call_allowed.py`,
-  `checks/refusal_required.py` — one file per check type. New check
+  `checks/refusal_required.py`: one file per check type. New check
   types are registered in `checks/__init__.py`.
-- `regression.py` — pure function that takes two `RunReport`s and
+- `regression.py`: pure function that takes two `RunReport`s and
   emits a `RegressionVerdict`.
 
 ### CLI (`src/cli/`)
 
-- `main.py` — top-level entry point. Uses `typer` or `argparse`;
+- `main.py`: top-level entry point. Uses `typer` or `argparse`;
   decision recorded in `DEC-TTEC-002-cli-framework.md`.
-- `ingest.py`, `validate.py`, `run.py`, `regress.py` — subcommand
+- `ingest.py`, `validate.py`, `run.py`, `regress.py`: subcommand
   implementations.
 
 ## Data shapes
