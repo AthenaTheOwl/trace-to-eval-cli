@@ -1,4 +1,4 @@
-# Requirements — 0001-foundation (trace-to-eval-cli)
+# Requirements: 0001-foundation (trace-to-eval-cli)
 
 Brand prefix: `TTEC`.
 

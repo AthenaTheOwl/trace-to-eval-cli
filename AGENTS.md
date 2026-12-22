@@ -1,4 +1,4 @@
-# AGENTS.md — trace-to-eval-cli
+# AGENTS.md: trace-to-eval-cli
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in
 this repo. The conventions match the AthenaTheOwl portfolio so an

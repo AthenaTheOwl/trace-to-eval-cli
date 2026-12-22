@@ -1,4 +1,4 @@
-# Acceptance — 0001-foundation (trace-to-eval-cli)
+# Acceptance: 0001-foundation (trace-to-eval-cli)
 
 v0 is done when the following commands all succeed on a clean clone.
 

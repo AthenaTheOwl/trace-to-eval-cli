@@ -10,9 +10,9 @@ A guardrail case fails. The refusal that was required never came. Without a reco
 
 ## What it does
 
-Every agent framework writes its traces in a different shape. LangGraph, CrewAI, Bedrock Agents, the OpenAI Agents SDK, Claude Code, a hand-rolled Python factory — none of them agree on a normalized format, and almost none of them carry a path from "this trace is a failure" to "this failure is a regression test." The failure stays anecdotal. It gets fixed, or it gets forgotten, and either way nobody can prove it later.
+Every agent framework writes its traces in a different shape. LangGraph, CrewAI, Bedrock Agents, the OpenAI Agents SDK, Claude Code, a hand-rolled Python factory: none of them agree on a normalized format, and almost none of them carry a path from "this trace is a failure" to "this failure is a regression test." The failure stays anecdotal. It gets fixed, or it gets forgotten, and either way nobody can prove it later.
 
-This tool defines one trace schema, normalizes raw traces into it, and runs deterministic eval cases against either fresh runs or historical traces. A case that passed in the baseline and fails now exits non-zero. The checks are the point; the framework adapters are deliberately thin, and today only one of them is real — `langgraph`. `crewai` and `bedrock` are accepted in the schema and have no ingest adapter yet.
+This tool defines one trace schema, normalizes raw traces into it, and runs deterministic eval cases against either fresh runs or historical traces. A case that passed in the baseline and fails now exits non-zero. The checks are the point; the framework adapters are deliberately thin, and today only one of them is real: `langgraph`. `crewai` and `bedrock` are accepted in the schema and have no ingest adapter yet.
 
 ## Try it
 
@@ -40,7 +40,7 @@ The failing case is named, with the check that broke it. That line is what a reg
 ## Live demo
 
 A read-only streamlit page renders the same ranked eval report the `show`
-verb prints. It reads the committed `reports/ttec_v0_1_demo.json` directly —
+verb prints. It reads the committed `reports/ttec_v0_1_demo.json` directly, with
 no network, no keys.
 
 Run it locally:
@@ -93,7 +93,7 @@ python -m trace_to_eval_cli regress \
 
 This CLI was meant to set the trace schema for the portfolio's trace-shaped repos; the harness now owns that role.
 
-- [dream-replay-cli](https://github.com/AthenaTheOwl/dream-replay-cli) — its trace adapter reads the harness's JSONL format, not this CLI's trace format.
+- [dream-replay-cli](https://github.com/AthenaTheOwl/dream-replay-cli): its trace adapter reads the harness's JSONL format, not this CLI's trace format.
 
 [trace-to-eval-harness](https://github.com/AthenaTheOwl/trace-to-eval-harness) is the successor. Schemas and check semantics have diverged between the two; see the [migration map](docs/migration-to-harness.md).
 

@@ -1,4 +1,4 @@
-# First PR — trace-to-eval-cli
+# First PR: trace-to-eval-cli
 
 The literal first PR after the scaffold. Narrow scope so review is
 fast and the schema-validation gate is real on day one.
@@ -15,29 +15,29 @@ covers a real-world framework output.
 
 ## Files added
 
-- `pyproject.toml` — deps: `pydantic`, `jsonschema`, `typer`,
+- `pyproject.toml`: deps: `pydantic`, `jsonschema`, `typer`,
   `pyyaml`, `pytest`, `ruff`.
-- `src/trace_to_eval/__init__.py` — exposes `__version__`.
+- `src/trace_to_eval/__init__.py`: exposes `__version__`.
 - `src/trace_to_eval/ingest/__init__.py`
-- `src/trace_to_eval/ingest/base.py` — declares the `Adapter`
+- `src/trace_to_eval/ingest/base.py`: declares the `Adapter`
   protocol; pure type definitions, no runtime cost.
-- `src/trace_to_eval/ingest/langgraph_adapter.py` — reads a LangGraph
+- `src/trace_to_eval/ingest/langgraph_adapter.py`: reads a LangGraph
   JSONL event stream, joins `on_chain_start`/`on_tool_end`/`on_llm_end`
   events into one canonical `Trace`.
-- `schemas/trace.schema.json` — v0 trace shape.
-- `schemas/eval-case.schema.json` — v0 case shape.
-- `schemas/run-report.schema.json` — v0 report shape.
-- `examples/traces/langgraph/sample.jsonl` — small, hand-curated
+- `schemas/trace.schema.json`: v0 trace shape.
+- `schemas/eval-case.schema.json`: v0 case shape.
+- `schemas/run-report.schema.json`: v0 report shape.
+- `examples/traces/langgraph/sample.jsonl`: small, hand-curated
   LangGraph event stream.
-- `examples/traces/canonical/sample.json` — the expected normalized
+- `examples/traces/canonical/sample.json`: the expected normalized
   output of running the adapter on the fixture.
-- `tests/test_langgraph_adapter.py` — runs the adapter, diffs against
+- `tests/test_langgraph_adapter.py`: runs the adapter, diffs against
   the canonical sample, covers one missing-field path.
-- `tests/test_schemas_self.py` — validates each schema against
+- `tests/test_schemas_self.py`: validates each schema against
   JSON Schema 2020-12.
-- `scripts/validate_schemas.py` — walks `schemas/` plus
+- `scripts/validate_schemas.py`: walks `schemas/` plus
   `examples/traces/canonical/` and exits 1 on any mismatch.
-- `decisions/DEC-TTEC-001-trace-schema.md` — names the v0 trace
+- `decisions/DEC-TTEC-001-trace-schema.md`: names the v0 trace
   shape and the reasons for each field choice.
 
 ## Files not in this PR
